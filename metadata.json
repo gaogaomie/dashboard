@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Remix: Remix: 硅基员工工作台",
+  "description": "A workbench application featuring task management and an AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
