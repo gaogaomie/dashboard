@@ -649,6 +649,9 @@ export function CustomerPool({ onClose, onViewEvents }: CustomerPoolProps) {
         customerName={selectedCustomerDetail?.name || ""}
         customerId={selectedCustomerDetail?.customerId || ""}
         customerType={selectedCustomerDetail?.type}
+        customer={mockCustomers.find(
+          (c) => c.customerId === selectedCustomerDetail?.customerId,
+        )}
       />
 
       {/* Customer Profile Modal (from context menu) */}

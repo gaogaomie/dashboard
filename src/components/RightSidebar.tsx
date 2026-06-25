@@ -1,14 +1,25 @@
-import { Bot, CheckCircle2, Sparkles, User } from "lucide-react";
+import {
+  Bot,
+  CheckCircle2,
+  Clock,
+  Database,
+  FileText,
+  GitMerge,
+  PieChart,
+  Search,
+  Sparkles,
+  User,
+} from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { InputArea } from "./InputArea";
 
 const suggestions = [
-  // { icon: FileText, label: "日常办公协助", desc: "文案、报告撰写" },
-  // { icon: Search, label: "知识库问答", desc: "基于自有数据回答" },
-  // { icon: Database, label: "数据分析", desc: "报表与图表生成" },
-  // { icon: GitMerge, label: "流程自动化", desc: "SOP梳理与对接" },
-  // { icon: Clock, label: "定时调度", desc: "设置周期性任务" },
-  // { icon: PieChart, label: "复杂规划", desc: "多步骤任务拆解" },
+  { icon: FileText, label: "日常办公协助", desc: "文案、报告撰写" },
+  { icon: Search, label: "知识库问答", desc: "基于自有数据回答" },
+  { icon: Database, label: "数据分析", desc: "报表与图表生成" },
+  { icon: GitMerge, label: "流程自动化", desc: "SOP梳理与对接" },
+  { icon: Clock, label: "定时调度", desc: "设置周期性任务" },
+  { icon: PieChart, label: "复杂规划", desc: "多步骤任务拆解" },
 ];
 
 export interface ChatMessage {

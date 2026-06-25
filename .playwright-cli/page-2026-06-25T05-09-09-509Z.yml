@@ -1,0 +1,460 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - button "工作空间" [ref=e6] [cursor=pointer]:
+      - img [ref=e7]
+      - generic [ref=e9]: 工作空间
+    - generic [ref=e11]:
+      - button "任务空间" [ref=e12] [cursor=pointer]:
+        - img [ref=e13]
+        - generic [ref=e17]: 任务空间
+      - button "文件空间" [ref=e18] [cursor=pointer]:
+        - img [ref=e19]
+        - generic [ref=e22]: 文件空间
+      - button "知识库空间" [ref=e23] [cursor=pointer]:
+        - img [ref=e24]
+        - generic [ref=e26]: 知识库空间
+    - generic [ref=e27]:
+      - generic [ref=e28]:
+        - textbox "搜索知识库" [ref=e29]
+        - img [ref=e30]
+      - button [ref=e33] [cursor=pointer]:
+        - img [ref=e34]
+    - generic [ref=e40]:
+      - generic [ref=e41]:
+        - button "行内政策规定" [ref=e42] [cursor=pointer]:
+          - img [ref=e44]
+          - img [ref=e47]
+          - generic [ref=e49]: 行内政策规定
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - button "最新下发信贷政策（2023）" [ref=e52] [cursor=pointer]:
+              - img [ref=e54]
+              - img [ref=e57]
+              - generic [ref=e59]: 最新下发信贷政策（2023）
+            - generic [ref=e60]:
+              - button "2023小微专属信贷产品指引.md" [ref=e62] [cursor=pointer]:
+                - img [ref=e65]
+                - generic [ref=e68]: 2023小微专属信贷产品指引.md
+              - button "制造业支持政策红头文件.pdf" [ref=e70] [cursor=pointer]:
+                - img [ref=e73]
+                - generic [ref=e76]: 制造业支持政策红头文件.pdf
+          - button "审批避坑指南（合规WIKI）" [ref=e78] [cursor=pointer]:
+            - img [ref=e80]
+            - img [ref=e83]
+            - generic [ref=e85]: 审批避坑指南（合规WIKI）
+      - generic [ref=e86]:
+        - button "行业分析报告（外部）" [ref=e87] [cursor=pointer]:
+          - img [ref=e89]
+          - img [ref=e92]
+          - generic [ref=e94]: 行业分析报告（外部）
+        - generic [ref=e95]:
+          - button "新能源汽车产业链分析.pdf" [ref=e97] [cursor=pointer]:
+            - img [ref=e100]
+            - generic [ref=e103]: 新能源汽车产业链分析.pdf
+          - button "高端轴承国产替代趋势.docx" [ref=e105] [cursor=pointer]:
+            - img [ref=e108]
+            - generic [ref=e111]: 高端轴承国产替代趋势.docx
+      - button "公共知识库" [ref=e113] [cursor=pointer]:
+        - img [ref=e115]
+        - img [ref=e118]
+        - generic [ref=e120]: 公共知识库
+      - generic [ref=e121]:
+        - button "尽调模板库" [ref=e122] [cursor=pointer]:
+          - img [ref=e124]
+          - img [ref=e127]
+          - generic [ref=e129]: 尽调模板库
+        - button "标准贷前尽调表.xlsx" [ref=e132] [cursor=pointer]:
+          - img [ref=e135]
+          - generic [ref=e138]: 标准贷前尽调表.xlsx
+  - generic [ref=e139]:
+    - generic [ref=e140]:
+      - generic [ref=e142]:
+        - button "日程" [ref=e143] [cursor=pointer]:
+          - img [ref=e144]
+        - button "4" [ref=e147] [cursor=pointer]:
+          - img [ref=e148]
+          - generic [ref=e151]: "4"
+        - button "设置" [ref=e152] [cursor=pointer]:
+          - img [ref=e153]
+      - generic [ref=e157]:
+        - generic [ref=e158]:
+          - generic [ref=e160]:
+            - generic [ref=e161]:
+              - generic [ref=e162]:
+                - heading "⚡ 智能辅助 Skills" [level=2] [ref=e163]:
+                  - generic [ref=e164]: ⚡
+                  - text: 智能辅助 Skills
+                - generic [ref=e165]:
+                  - generic [ref=e166]:
+                    - button "全部" [ref=e167] [cursor=pointer]
+                    - button "常用" [ref=e168] [cursor=pointer]
+                    - button "信贷" [ref=e169] [cursor=pointer]
+                    - button "营销" [ref=e170] [cursor=pointer]
+                    - button "风控" [ref=e171] [cursor=pointer]
+                  - generic [ref=e172]:
+                    - img [ref=e173]
+                    - textbox "搜索技能..." [ref=e176]
+              - paragraph [ref=e177]: 点击查看说明，拖到关注事项上绑定计划（或通过卡片右下角管理配置）
+            - generic [ref=e178]:
+              - generic [ref=e179]:
+                - button "按住拖拽绑定至关注事项" [ref=e180]:
+                  - img [ref=e181]
+                - generic [ref=e191] [cursor=pointer]: 财报OCR自动识别与校验
+              - generic [ref=e192]:
+                - button "按住拖拽绑定至关注事项" [ref=e193]:
+                  - img [ref=e194]
+                - generic [ref=e204] [cursor=pointer]: 信贷系统预填报
+              - generic [ref=e205]:
+                - button "按住拖拽绑定至关注事项" [ref=e206]:
+                  - img [ref=e207]
+                - generic [ref=e217] [cursor=pointer]: 到期事项智能提醒
+              - generic [ref=e218]:
+                - button "按住拖拽绑定至关注事项" [ref=e219]:
+                  - img [ref=e220]
+                - generic [ref=e230] [cursor=pointer]: 风险预警信号实时推送
+              - generic [ref=e231]:
+                - button "按住拖拽绑定至关注事项" [ref=e232]:
+                  - img [ref=e233]
+                - generic [ref=e243] [cursor=pointer]: 任务待办智能提醒
+              - generic [ref=e244]:
+                - button "按住拖拽绑定至关注事项" [ref=e245]:
+                  - img [ref=e246]
+                - generic [ref=e256] [cursor=pointer]: 审批流程节点自动跟踪
+            - button "展开" [ref=e258] [cursor=pointer]:
+              - img [ref=e259]
+              - text: 展开
+          - generic [ref=e262]:
+            - generic [ref=e264]:
+              - generic [ref=e265]:
+                - generic [ref=e266]:
+                  - button "今日" [ref=e267] [cursor=pointer]
+                  - button "本周" [ref=e268] [cursor=pointer]
+                - generic [ref=e269]:
+                  - combobox [ref=e270] [cursor=pointer]:
+                    - option "全部分类" [selected]
+                    - option "风险预警"
+                    - option "营销机会"
+                    - option "流程待办"
+                    - option "客户服务"
+                    - option "其他事项"
+                  - img
+                - generic [ref=e271]:
+                  - combobox [ref=e272] [cursor=pointer]:
+                    - option "全部状态" [selected]
+                    - option "待处理"
+                    - option "执行中"
+                    - option "待审核 AI 结果"
+                    - option "待反馈"
+                    - option "后续跟进"
+                    - option "已暂缓"
+                    - option "已完成"
+                    - option "已关闭"
+                    - option "已取消"
+                  - img
+                - generic [ref=e273]:
+                  - img
+                  - textbox "搜索事项、客户、触发原因" [ref=e274]
+                - button "更多筛选" [ref=e276] [cursor=pointer]:
+                  - img [ref=e277]
+                  - text: 更多筛选
+              - generic [ref=e278]:
+                - button "历史事项" [ref=e279] [cursor=pointer]:
+                  - img [ref=e280]
+                  - text: 历史事项
+                - button "新建事项" [ref=e284] [cursor=pointer]:
+                  - img [ref=e285]
+                  - text: 新建事项
+            - generic [ref=e286]:
+              - generic [ref=e287]:
+                - button "立即处理 5" [ref=e288] [cursor=pointer]:
+                  - img [ref=e290]
+                  - generic [ref=e292]: 立即处理
+                  - generic [ref=e293]: "5"
+                - button "今日关注 3" [ref=e294] [cursor=pointer]:
+                  - img [ref=e296]
+                  - generic [ref=e299]: 今日关注
+                  - generic [ref=e300]: "3"
+                - button "待反馈 2" [ref=e301] [cursor=pointer]:
+                  - img [ref=e303]
+                  - generic [ref=e306]: 待反馈
+                  - generic [ref=e307]: "2"
+                - button "后续跟进 1" [ref=e308] [cursor=pointer]:
+                  - img [ref=e310]
+                  - generic [ref=e312]: 后续跟进
+                  - generic [ref=e313]: "1"
+              - generic [ref=e315]:
+                - generic [ref=e1160]:
+                  - generic [ref=e1161]:
+                    - generic [ref=e1162]:
+                      - generic [ref=e1163]:
+                        - generic [ref=e1164]: 中
+                        - heading "大额存单到期续作及海外资产配置" [level=3] [ref=e1165]
+                      - generic [ref=e1166]:
+                        - button "李建国（私行）" [ref=e1168] [cursor=pointer]:
+                          - img [ref=e1169]
+                          - generic [ref=e1172]: 李建国（私行）
+                        - generic [ref=e1173]: "|"
+                        - generic [ref=e1174]:
+                          - generic [ref=e1175]: 待反馈
+                          - generic [ref=e1176]: ·
+                          - generic [ref=e1177]:
+                            - img [ref=e1178]
+                            - text: 今日 14:30
+                    - button "更新进展" [ref=e1181] [cursor=pointer]:
+                      - img [ref=e1182]
+                      - generic [ref=e1184]: 更新进展
+                  - generic [ref=e1185]:
+                    - img [ref=e1186]
+                    - generic [ref=e1188]: 触发原因：200 万大额存单今日到期，客户风险等级由稳健调整为成长型，资金待再配置
+                  - generic [ref=e1189]:
+                    - generic [ref=e1190]: 当前步骤 线下处理客户经理触达客户
+                    - generic [ref=e1191]: "|"
+                    - generic [ref=e1192]:
+                      - text: 进度
+                      - generic [ref=e1193]: 3/3
+                    - generic [ref=e1194]: "|"
+                    - generic [ref=e1195]: 来源 360 度客户全景表加配置筛选
+                    - generic [ref=e1196]: "|"
+                    - generic [ref=e1197]: 场景 理财到期续作
+                  - generic [ref=e1198]:
+                    - generic [ref=e1199]:
+                      - img [ref=e1200]
+                      - text: 已绑定 Skill
+                    - generic [ref=e1202]:
+                      - generic "多指标测算存量客群流失概率与贡献价值度，精准给出阶梯化维系与交叉营销动作" [ref=e1203]:
+                        - text: 存量客户分层维护
+                        - button "取消此 Skill" [ref=e1204] [cursor=pointer]:
+                          - img [ref=e1205]
+                      - generic "根据客户不同行业标签、企业性格特征，自动适配生成温和利导的高效说服话术" [ref=e1208]:
+                        - text: 客户沟通话术生成
+                        - button "取消此 Skill" [ref=e1209] [cursor=pointer]:
+                          - img [ref=e1210]
+                    - button "配置 Skill" [ref=e1214] [cursor=pointer]
+                - generic [ref=e1215]:
+                  - generic [ref=e1216]:
+                    - generic [ref=e1217]:
+                      - generic [ref=e1218]:
+                        - generic [ref=e1219]: 中
+                        - heading "企业 POS 机维护及流水核实" [level=3] [ref=e1220]
+                      - generic [ref=e1221]:
+                        - button "永辉生活超市" [ref=e1223] [cursor=pointer]:
+                          - img [ref=e1224]
+                          - generic [ref=e1227]: 永辉生活超市
+                        - generic [ref=e1228]: "|"
+                        - generic [ref=e1229]:
+                          - generic [ref=e1230]: 待反馈
+                          - generic [ref=e1231]: ·
+                          - generic [ref=e1232]:
+                            - img [ref=e1233]
+                            - text: 今日 16:30
+                    - button "更新进展" [ref=e1236] [cursor=pointer]:
+                      - img [ref=e1237]
+                      - generic [ref=e1239]: 更新进展
+                  - generic [ref=e1240]:
+                    - img [ref=e1241]
+                    - generic [ref=e1243]: 触发原因：本月门店 POS 结算流水环比滑落 45%，需上门维护 POS 机并核实近期日均流水变化
+                  - generic [ref=e1244]:
+                    - generic [ref=e1245]: 当前步骤 线下处理业务资料归档
+                    - generic [ref=e1246]: "|"
+                    - generic [ref=e1247]:
+                      - text: 进度
+                      - generic [ref=e1248]: 3/3
+                    - generic [ref=e1249]: "|"
+                    - generic [ref=e1250]: 来源 外部系统推送
+                    - generic [ref=e1251]: "|"
+                    - generic [ref=e1252]: 场景 流水异动上门核验
+                  - generic [ref=e1253]:
+                    - generic [ref=e1254]:
+                      - img [ref=e1255]
+                      - text: 已绑定 Skill
+                    - generic [ref=e1257]:
+                      - generic "一键分析企业中长期银行流水账，识别大额对手频繁变动、空壳回滚或自循环疑似风险" [ref=e1258]:
+                        - text: 流水智能分析
+                        - button "取消此 Skill" [ref=e1259] [cursor=pointer]:
+                          - img [ref=e1260]
+                      - generic "根据当日拜访名录、紧急限时流程及重要面签计划，动态调整并智能规划代办事项" [ref=e1263]:
+                        - text: 任务待办智能提醒
+                        - button "取消此 Skill" [ref=e1264] [cursor=pointer]:
+                          - img [ref=e1265]
+                    - button "配置 Skill" [ref=e1269] [cursor=pointer]
+        - generic [ref=e1322]:
+          - generic [ref=e1323]:
+            - generic [ref=e1324]:
+              - generic [ref=e1325]:
+                - generic [ref=e1326]: 永
+                - generic [ref=e1327]:
+                  - generic [ref=e1328]:
+                    - heading "永辉生活超市" [level=2] [ref=e1329]
+                    - generic [ref=e1330]: 大中型企业 / 零售
+                  - generic [ref=e1331]: 客户号：No. 99018273
+              - button [ref=e1332] [cursor=pointer]:
+                - img [ref=e1333]
+            - generic [ref=e1336]:
+              - button "客户详情" [ref=e1337] [cursor=pointer]: 客户详情
+              - button "互动历史" [ref=e1339] [cursor=pointer]
+          - generic [ref=e1342]:
+            - generic [ref=e1343]:
+              - generic [ref=e1344]:
+                - heading "模块一：客户基础详情数据" [level=4] [ref=e1345]
+                - generic [ref=e1346]: 静态客观数据
+              - paragraph [ref=e1347]: 系统采集、同步或人工录入的真实客户数据
+              - generic [ref=e1348]:
+                - generic [ref=e1349]:
+                  - generic [ref=e1350]: 企业全称
+                  - generic [ref=e1351]: 永辉生活超市
+                - generic [ref=e1352]:
+                  - generic [ref=e1353]: 统一社会信用代码
+                  - generic [ref=e1354]: 91350100MA2X8R47K3
+                - generic [ref=e1355]:
+                  - generic [ref=e1356]: 法人代表
+                  - generic [ref=e1357]: 张志强
+                - generic [ref=e1358]:
+                  - generic [ref=e1359]: 实控人
+                  - generic [ref=e1360]: 张志强
+                - generic [ref=e1361]:
+                  - generic [ref=e1362]: 行业 / 经营年限
+                  - generic [ref=e1363]: 零售 / 18年
+                - generic [ref=e1364]:
+                  - generic [ref=e1365]: 注册资本
+                  - generic [ref=e1366]: 5 亿元
+                - generic [ref=e1367]:
+                  - generic [ref=e1368]: 账户状态
+                  - generic [ref=e1369]: 正常，无冻结止付
+                - generic [ref=e1370]:
+                  - generic [ref=e1371]: 存款 / 理财
+                  - generic [ref=e1372]: 日均存款680万，理财余额300万
+                - generic [ref=e1373]:
+                  - generic [ref=e1374]: 代发 / 收单
+                  - generic [ref=e1375]: 代发员工125人，收单月交易86.4万
+                - generic [ref=e1376]:
+                  - generic [ref=e1377]: 贷款余额
+                  - generic [ref=e1378]: 500万循环授信
+                - generic [ref=e1379]:
+                  - generic [ref=e1380]: 逾期 / 欠息
+                  - generic [ref=e1381]: 无逾期，无欠息
+                - generic [ref=e1382]:
+                  - generic [ref=e1383]: 征信摘要
+                  - generic [ref=e1384]: 近12个月无逾期，按期付息
+                - generic [ref=e1385]:
+                  - generic [ref=e1386]: 涉诉处罚
+                  - generic [ref=e1387]: 无重大负面记录
+                - generic [ref=e1388]:
+                  - generic [ref=e1389]: 财务 / 纳税
+                  - generic [ref=e1390]: 2025年营收2.58亿，纳税评级A级
+                - generic [ref=e1391]:
+                  - generic [ref=e1392]: 开票 / 流水
+                  - generic [ref=e1393]: 开票稳定，流水波动正常
+              - generic [ref=e1394]:
+                - paragraph [ref=e1395]: • 经营实况：订单仍在执行，但核心回款周期由45天拉长至62天。
+                - paragraph [ref=e1396]: • 履约意愿：历史还款配合度较高，财务负责人响应及时。
+                - paragraph [ref=e1397]: • 客户经理备注：财务总监为主要触达对象，偏好先看现金流测算再确认方案。
+                - paragraph [ref=e1398]: • 隐性风险线索：上游供应商付款波动，可能影响短期现金流。
+            - generic [ref=e1399]:
+              - generic [ref=e1400]:
+                - heading "模块二：模型推演 / 透视推断数据" [level=4] [ref=e1401]
+                - generic [ref=e1402]: 中等级
+              - paragraph [ref=e1403]: 基于客户基础详情数据，由模型计算生成的预测概率
+              - generic [ref=e1404]:
+                - generic [ref=e1405]:
+                  - generic [ref=e1406]: 客户价值分层
+                  - generic [ref=e1407]: 存量授信重点客户
+                - generic [ref=e1408]:
+                  - generic [ref=e1409]: 生命周期阶段
+                  - generic [ref=e1410]: 经营期
+                - generic [ref=e1411]:
+                  - generic [ref=e1412]: 主要画像
+                  - generic [ref=e1413]: 稳定经营 / 可交叉销售
+                - generic [ref=e1414]:
+                  - generic [ref=e1415]: 违约可能性
+                  - generic [ref=e1416]: 8%
+                - generic [ref=e1417]:
+                  - generic [ref=e1418]: 还钱可能性
+                  - generic [ref=e1419]: 88%
+                - generic [ref=e1420]:
+                  - generic [ref=e1421]: 流失可能性
+                  - generic [ref=e1422]: 12%
+                - generic [ref=e1423]:
+                  - generic [ref=e1424]: 营销可能性
+                  - generic [ref=e1425]: 68%
+                - generic [ref=e1426]:
+                  - generic [ref=e1427]: 交叉销售转化
+                  - generic [ref=e1428]: 57%
+                - generic [ref=e1429]:
+                  - generic [ref=e1430]: AUM提升潜力
+                  - generic [ref=e1431]: 中高
+                - generic [ref=e1432]:
+                  - generic [ref=e1433]: 预计转化价值
+                  - generic [ref=e1434]: 授信/结算增量约35万
+              - generic [ref=e1435]:
+                - paragraph [ref=e1436]: • 营销时机：资金沉淀稳定，适合在月度经营复盘时切入授信和现金管理。
+                - paragraph [ref=e1437]: • 整体策略：围绕结算效率和授信额度提升做交叉销售。
+                - paragraph [ref=e1438]: • 话术：贵司近期资金留存比较稳定，我们可以把现金管理和授信备用额度一起设计，减少临时周转压力。
+              - generic [ref=e1439]:
+                - generic [ref=e1440]: 现金管理平台
+                - generic [ref=e1441]: 流动资金贷
+                - generic [ref=e1442]: 供应链保理
+        - status [ref=e593]
+    - generic [ref=e594]:
+      - button "首页" [ref=e595] [cursor=pointer]
+      - button "文件工作区 0" [ref=e596] [cursor=pointer]:
+        - text: 文件工作区
+        - generic [ref=e597]: "0"
+  - generic [ref=e598]:
+    - generic [ref=e599]:
+      - generic [ref=e600]:
+        - img [ref=e602]
+        - generic [ref=e605]: AI Mate 智能助手
+      - generic [ref=e608]: Agent Online
+    - generic [ref=e610]:
+      - generic [ref=e611]:
+        - img [ref=e612]
+        - generic [ref=e615]: AI Mate • 11:55
+      - generic [ref=e616]: 您好！我是您的 硅基工作伙伴。我们可以帮您处理业务、梳理任务，通过强大的 Agent 引擎，您可以在关注事项上右键并选择「AI 自动执行」，我会自动为您完成分析并创建一笔定时任务，并在这里显示自动执行反馈！
+    - generic [ref=e617]:
+      - button "日常办公协助" [ref=e618] [cursor=pointer]:
+        - img [ref=e619]
+        - generic [ref=e622]: 日常办公协助
+      - button "知识库问答" [ref=e623] [cursor=pointer]:
+        - img [ref=e624]
+        - generic [ref=e627]: 知识库问答
+      - button "数据分析" [ref=e628] [cursor=pointer]:
+        - img [ref=e629]
+        - generic [ref=e633]: 数据分析
+      - button "流程自动化" [ref=e634] [cursor=pointer]:
+        - img [ref=e635]
+        - generic [ref=e639]: 流程自动化
+      - button "定时调度" [ref=e640] [cursor=pointer]:
+        - img [ref=e641]
+        - generic [ref=e644]: 定时调度
+      - button "复杂规划" [ref=e645] [cursor=pointer]:
+        - img [ref=e646]
+        - generic [ref=e649]: 复杂规划
+    - generic [ref=e651]:
+      - generic [ref=e652]:
+        - button "财报分析引擎" [ref=e653] [cursor=pointer]:
+          - img [ref=e654]
+          - generic [ref=e657]: 财报分析引擎
+        - button "尽职调查报告" [ref=e658] [cursor=pointer]:
+          - img [ref=e659]
+          - generic [ref=e662]: 尽职调查报告
+        - button "征信信息提取" [ref=e663] [cursor=pointer]:
+          - img [ref=e664]
+          - generic [ref=e667]: 征信信息提取
+      - generic [ref=e668]:
+        - textbox "输入任务指令、提问或 @其他Agent..." [ref=e669]
+        - generic [ref=e670]:
+          - generic [ref=e671]:
+            - button "通用 Agent" [ref=e672] [cursor=pointer]:
+              - img [ref=e673]
+              - generic [ref=e676]: 通用 Agent
+              - img [ref=e677]
+            - button [ref=e680] [cursor=pointer]:
+              - img [ref=e681]
+            - button "联网" [ref=e684] [cursor=pointer]:
+              - img [ref=e685]
+              - generic [ref=e688]: 联网
+          - generic [ref=e689]:
+            - button [ref=e690] [cursor=pointer]:
+              - img [ref=e691]
+            - button [disabled] [ref=e693]:
+              - img [ref=e694]

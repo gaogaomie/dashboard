@@ -12,6 +12,7 @@ import {
   FileCheck2,
   Calendar
 } from "lucide-react";
+import { MOCK_EVENTS } from "./EventsDashboard";
 
 interface LedgerItem {
   id: number;
@@ -21,6 +22,28 @@ interface LedgerItem {
   result: string;
   action: "无" | "添加材料" | "补充材料" | "查看详情" | "办理工单" | "已完成";
 }
+
+// 从关注事项实时统计：待处理总数、当日已办结，以及风险/营销等分类口径
+const ACTIVE_STATUSES = new Set(["已完成", "已关闭", "已取消"]);
+const isDone = (status?: string) => !!status && ACTIVE_STATUSES.has(status);
+const eventCategory = (raw: string) => {
+  if (raw.includes("风险") || raw.includes("洗钱") || raw.includes("贷后"))
+    return "风险预警";
+  if (raw.includes("营销") || raw.includes("财富") || raw.includes("对公"))
+    return "营销机会";
+  if (raw.includes("审批") || raw.includes("信贷") || raw.includes("流程"))
+    return "流程待办";
+  if (raw.includes("服务") || raw.includes("维护")) return "客户服务";
+  return "其他事项";
+};
+const pendingTotal = MOCK_EVENTS.filter((e) => !isDone(e.status)).length;
+const todayDoneTotal = MOCK_EVENTS.filter(
+  (e) => e.status === "已完成" && e.time.includes("今日"),
+).length;
+const riskEvents = MOCK_EVENTS.filter(
+  (e) => eventCategory(e.category) === "风险预警",
+);
+const riskPending = riskEvents.filter((e) => !isDone(e.status)).length;
 
 export function StatsPanel() {
   const [timeRange, setTimeRange] = useState<"今日" | "本周" | "本月">("今日");
@@ -229,20 +252,36 @@ export function StatsPanel() {
             subValue={timeRange === "今日" ? "今日转化 2 单" : timeRange === "本周" ? "本周转化 9 单" : "本月转化 34 单"}
           />
           <MetricCard
-            title="风险类 (处置/预警)"
-            value={timeRange === "今日" ? "3 / 5" : timeRange === "本周" ? "14 / 18" : "42 / 46"}
+            title="风险类 (待处理/总数)"
+            value={
+              timeRange === "今日"
+                ? `${riskPending} / ${riskEvents.length}`
+                : timeRange === "本周"
+                  ? "14 / 18"
+                  : "42 / 46"
+            }
             subValue={
               timeRange === "今日"
-                ? "处置率 60.0%"
+                ? `待处置 ${riskPending} 项`
                 : timeRange === "本周"
                   ? "处置率 77.7%"
                   : "处置率 91.3%"
             }
           />
           <MetricCard
-            title="事务类 (处理件数)"
-            value={timeRange === "今日" ? "15 件" : timeRange === "本周" ? "68 件" : "245 件"}
-            subValue="办结率 100%"
+            title="关注事项 (待处理/已办结)"
+            value={
+              timeRange === "今日"
+                ? `${pendingTotal} 项`
+                : timeRange === "本周"
+                  ? "68 件"
+                  : "245 件"
+            }
+            subValue={
+              timeRange === "今日"
+                ? `今日已办结 ${todayDoneTotal} 项`
+                : "办结率 100%"
+            }
           />
         </div>
 

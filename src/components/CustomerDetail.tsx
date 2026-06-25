@@ -1,18 +1,18 @@
-import React, { useState } from "react";
-import { createPortal } from "react-dom";
 import {
-  X,
-  Phone,
-  MessageSquare,
-  Briefcase,
-  ArrowRightLeft,
-  Building2,
-  Users,
-  Box,
-  LineChart,
-  Target,
   AlertOctagon,
+  ArrowRightLeft,
+  Box,
+  Briefcase,
+  Building2,
+  LineChart,
+  MessageSquare,
+  Phone,
+  Target,
+  Users,
+  X,
 } from "lucide-react";
+import { useState } from "react";
+import { BankCustomer } from "../types";
 
 export interface CustomerDetailProps {
   isOpen: boolean;
@@ -20,7 +20,142 @@ export interface CustomerDetailProps {
   customerName: string;
   customerId: string;
   customerType?: string;
+  /** 完整客户对象（含 nature 与对公/对私专属字段），由调用方传入，避免此处循环依赖 */
+  customer?: BankCustomer;
 }
+
+const inferIsCorporate = (customer?: BankCustomer, customerType?: string) => {
+  if (customer?.nature) return customer.nature === "对公";
+  // 兜底：仅当明确为对私主体标记时才判对私，避免"零售(行业)"误判
+  return !(
+    customerType?.includes("个人") ||
+    customerType?.includes("私行") ||
+    customerType?.includes("高净值") ||
+    customerType?.includes("财富客户")
+  );
+};
+
+const buildDetailInsight = (
+  customer: BankCustomer | undefined,
+  customerName: string,
+  customerType?: string,
+) => {
+  const isCorporate = inferIsCorporate(customer, customerType);
+  const isRiskCustomer =
+    customerName.includes("星海") ||
+    customerName.includes("卓越") ||
+    customerName.includes("金马") ||
+    customerType?.includes("风险");
+
+  // customerType 形如 "类型 / 行业"
+  const industry = customerType?.split(" / ")[1]?.trim() || "—";
+  const operateYearsLabel = customer?.operateYears
+    ? `${industry} / ${customer.operateYears}年`
+    : `${industry}`;
+
+  if (isCorporate) {
+    return {
+      stage: isRiskCustomer
+        ? "阶段4：风险预警 / 高危挽留客户"
+        : "阶段3：成熟价值客户（经营期）",
+      windowLevel: isRiskCustomer ? "高" : "中",
+      facts: [
+        ["企业全称", customer?.name || customerName],
+        ["统一社会信用代码", customer?.creditCode || "—"],
+        ["法人代表", customer?.legalPerson || "—"],
+        ["实控人", customer?.realController || "—"],
+        ["行业 / 经营年限", operateYearsLabel],
+        ["注册资本", customer?.registeredCapital || "—"],
+        ["账户状态", "正常，无冻结止付"],
+        ["存款 / 理财", isRiskCustomer ? "日均存款120万，较上月下降18%" : "日均存款680万，理财余额300万"],
+        ["代发 / 收单", "代发员工125人，收单月交易86.4万"],
+        ["贷款余额", isRiskCustomer ? "2,000万，15天后到期" : "500万循环授信"],
+        ["逾期 / 欠息", "无逾期，无欠息"],
+        ["征信摘要", "近12个月无逾期，按期付息"],
+        ["涉诉处罚", isRiskCustomer ? "无重大冻结，新增供应商合同纠纷1笔" : "无重大负面记录"],
+        ["财务 / 纳税", "2025年营收2.58亿，纳税评级A级"],
+        ["开票 / 流水", isRiskCustomer ? "近30日回款笔数下降，核心流水下滑18%" : "开票稳定，流水波动正常"],
+      ],
+      softFacts: [
+        "经营实况：订单仍在执行，但核心回款周期由45天拉长至62天。",
+        "履约意愿：历史还款配合度较高，财务负责人响应及时。",
+        "客户经理备注：财务总监为主要触达对象，偏好先看现金流测算再确认方案。",
+        "隐性风险线索：上游供应商付款波动，可能影响短期现金流。",
+      ],
+      inference: [
+        ["客户价值分层", "存量授信重点客户"],
+        ["生命周期阶段", isRiskCustomer ? "流失干预期 / 风险预警" : "经营期"],
+        ["主要画像", isRiskCustomer ? "授信依赖 / 现金流承压" : "稳定经营 / 可交叉销售"],
+        ["违约可能性", isRiskCustomer ? "37%" : "8%"],
+        ["还钱可能性", isRiskCustomer ? "62%" : "88%"],
+        ["流失可能性", isRiskCustomer ? "24%" : "12%"],
+        ["营销可能性", isRiskCustomer ? "16%" : "68%"],
+        ["交叉销售转化", isRiskCustomer ? "21%" : "57%"],
+        ["AUM提升潜力", isRiskCustomer ? "低" : "中高"],
+        ["预计转化价值", isRiskCustomer ? "风险压降优先" : "授信/结算增量约35万"],
+      ],
+      strategy: [
+        isRiskCustomer
+          ? "营销/处置时机：贷款到期前15天是关键窗口，应优先确认还款资金和续贷意向。"
+          : "营销时机：资金沉淀稳定，适合在月度经营复盘时切入授信和现金管理。",
+        isRiskCustomer
+          ? "整体策略：先控风险，再谈续贷。同步准备无还本续贷、展期或部分还款方案。"
+          : "整体策略：围绕结算效率和授信额度提升做交叉销售。",
+        isRiskCustomer
+          ? "话术：我们看到贵司贷款临近到期，同时近期日均资金覆盖偏低，想先帮您把还款资金安排和续贷路径一起梳理清楚。"
+          : "话术：贵司近期资金留存比较稳定，我们可以把现金管理和授信备用额度一起设计，减少临时周转压力。",
+      ],
+      products: isRiskCustomer
+        ? ["无还本续贷", "流动资金贷款展期", "贷后检查报告辅助"]
+        : ["现金管理平台", "流动资金贷", "供应链保理"],
+    };
+  }
+
+  // 对私（自然人）客户：展示姓名/年龄/身份证件号等自然人字段
+  const ageLabel = customer?.personAge ? `${customer.personAge}岁` : "—";
+  return {
+    stage: "阶段3：成熟价值客户（经营期）",
+    windowLevel: "中",
+    facts: [
+      ["姓名 / 年龄", `${customerName} / ${ageLabel}`],
+      ["身份证件号", customer?.personIdCard || "—"],
+      ["联系方式", customer?.personContact || "手机、企微均可触达"],
+      ["职业 / 单位", customer?.personOccupation || "企业高管 / 制造业集团"],
+      ["账户状态", "正常"],
+      ["AUM", "800万，近期有大额资金到账"],
+      ["存款 / 理财", "活期120万，理财赎回680万"],
+      ["信用卡 / 代发", "白金信用卡，代发工资客户"],
+      ["贷款余额", "0"],
+      ["资产负债", "房产按揭低负债，现金类资产充足"],
+      ["交易流水", "近7日大额入账800万，暂无再配置记录"],
+      ["征信摘要", "征信正常，无逾期记录"],
+      ["客户偏好", "偏稳健，关注收益确定性和跨境便利"],
+    ],
+    softFacts: [
+      "家庭情况：子女海外留学，有跨境汇款与海外消费需求。",
+      "喜欢：定制化方案、少打扰、明确收益测算。",
+      "不喜欢：复杂产品说明、高频电话营销。",
+    ],
+    inference: [
+      ["客户价值分层", "财富/私行潜力客户"],
+      ["生命周期阶段", "经营期"],
+      ["主要画像", "稳健型 / 家庭财富规划"],
+      ["AUM提升潜力", "64%"],
+      ["流失可能性", "18%"],
+      ["营销可能性", "72%"],
+      ["产品适配度", "固收+ 86 / 家族信托 74"],
+      ["交叉销售转化", "46%"],
+      ["预计收益价值", "中收约8-12万"],
+      ["转介绍可能性", "33%"],
+    ],
+    strategy: [
+      "营销时机：理财赎回或大额存单到期后48小时内。",
+      "整体策略：先给稳健现金管理方案，再延伸到家族信托和跨境服务。",
+      "话术：这笔资金现在放在活期收益比较可惜，我先帮您做一个低波动组合测算，兼顾收益和随用随取。",
+    ],
+    products: ["大额存单", "固收+理财", "家族信托", "留学跨境金融卡"],
+  };
+};
 
 export function CustomerDetail({
   isOpen,
@@ -28,15 +163,14 @@ export function CustomerDetail({
   customerName,
   customerId,
   customerType,
+  customer,
 }: CustomerDetailProps) {
-  const [activeTab, setActiveTab] = useState<"summary" | "history">("summary");
+  const [activeTab, setActiveTab] = useState<"panorama" | "history">("panorama");
 
   if (!isOpen) return null;
 
-  const isCorporate =
-    customerType &&
-    !customerType.includes("个人") &&
-    !customerType.includes("零售");
+  const isCorporate = inferIsCorporate(customer, customerType);
+  const insight = buildDetailInsight(customer, customerName, customerType);
 
   return (
     <div className="absolute inset-0 z-[1000] flex p-3">
@@ -81,15 +215,15 @@ export function CustomerDetail({
 
           <div className="flex gap-6 border-b border-slate-200">
             <button
-              onClick={() => setActiveTab("summary")}
+              onClick={() => setActiveTab("panorama")}
               className={`pb-3 text-[15px] font-medium transition-colors relative ${
-                activeTab === "summary"
+                activeTab === "panorama"
                   ? "text-indigo-600"
                   : "text-slate-500 hover:text-slate-800"
               }`}
             >
-              访前一页纸
-              {activeTab === "summary" && (
+              客户详情
+              {activeTab === "panorama" && (
                 <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600 rounded-t-full"></div>
               )}
             </button>
@@ -111,13 +245,91 @@ export function CustomerDetail({
 
         {/* 内容区 */}
         <div className="flex-1 overflow-y-auto p-6 scroll-smooth">
-          {activeTab === "summary" && (
-            <div className="max-w-3xl xl:max-w-6xl mx-auto bg-white border border-slate-200 rounded-xl p-6 xl:p-10 shadow-sm">
-              <h3 className="text-[18px] font-bold text-center text-slate-800 mb-8 border-b border-slate-100 pb-4">
-                目标{isCorporate ? "企业" : "客户"}：{customerName} 访前一页纸
-              </h3>
+          {activeTab === "panorama" && (
+            <div className="max-w-3xl xl:max-w-6xl mx-auto bg-white border border-slate-200 rounded-xl p-6 xl:p-8 shadow-sm">
+              <div className="space-y-6">
+                <section className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <h4 className="text-[15px] font-black text-slate-800">
+                      模块一：客户基础详情数据
+                    </h4>
+                    <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-black text-slate-500 border border-slate-200">
+                      静态客观数据
+                    </span>
+                  </div>
+                  <p className="mb-3 text-[12px] text-slate-500 leading-relaxed">
+                    系统采集、同步或人工录入的真实客户数据
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 text-[12.5px]">
+                    {insight.facts.map(([label, value]) => (
+                      <div key={label} className="rounded-lg bg-white px-3 py-2">
+                        <div className="text-[11px] font-bold text-slate-400">
+                          {label}
+                        </div>
+                        <div className="mt-0.5 font-bold text-slate-750 leading-snug">
+                          {value}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-3 rounded-xl bg-white p-3 text-[12.5px] leading-relaxed text-slate-650 space-y-1">
+                    {insight.softFacts.map((item) => (
+                      <p key={item}>• {item}</p>
+                    ))}
+                  </div>
+                </section>
 
-              <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
+                <section className="rounded-2xl border border-indigo-100 bg-indigo-50/50 p-5 shadow-sm">
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <h4 className="text-[15px] font-black text-slate-800">
+                      模块二：模型推演 / 透视推断数据
+                    </h4>
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-black ${
+                        insight.windowLevel === "高"
+                          ? "bg-rose-50 text-rose-700"
+                          : insight.windowLevel === "中"
+                            ? "bg-amber-50 text-amber-700"
+                            : "bg-emerald-50 text-emerald-700"
+                      }`}
+                    >
+                      {insight.windowLevel}等级
+                    </span>
+                  </div>
+                  <p className="mb-3 text-[12px] text-indigo-900/70 leading-relaxed">
+                    基于客户基础详情数据，由模型计算生成的预测概率
+                  </p>
+                  <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2 text-[12.5px]">
+                    {insight.inference.map(([label, value]) => (
+                      <div key={label} className="rounded-lg bg-white px-3 py-2 text-center">
+                        <div className="text-[11px] font-bold text-slate-400">
+                          {label}
+                        </div>
+                        <div className="mt-0.5 text-[14px] font-black text-indigo-700">
+                          {value}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-3 rounded-xl bg-white p-3 text-[12.5px] leading-relaxed text-slate-650 space-y-1">
+                    {insight.strategy.map((item) => (
+                      <p key={item}>• {item}</p>
+                    ))}
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {insight.products.map((product) => (
+                      <span
+                        key={product}
+                        className="rounded-full bg-indigo-100 px-2.5 py-1 text-[11.5px] font-bold text-indigo-700"
+                      >
+                        {product}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+              </div>
+
+              <div className="hidden">
                 {/* 第一部分：基本情况 */}
                 <section>
                   <div className="flex items-center gap-2 mb-3">
